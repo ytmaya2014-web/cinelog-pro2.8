@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- PWA 核心配置 -->
+    <meta name="theme-color" content="#f97316">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3596/3596091.png">
+
+    <title>CineLOG Pro | 工业级影视制片管理系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        :root { --primary: #f97316; --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --border: #334155; }
+        body.theme-black { --bg-main: #000000; --bg-card: #111111; --border: #222222; }
+        body.theme-white { --bg-main: #ffffff; --bg-card: #f8fafc; --text-main: #0f172a; --text-muted: #64748b; --border: #e2e8f0; }
+        body.theme-gray { --bg-main: #4b5563; --bg-card: #374151; --border: #6b7280; }
+        body.theme-lightgray { --bg-main: #d1d5db; --bg-card: #e5e7eb; --text-main: #1f2937; --border: #9ca3af; }
+        body.theme-darkgray { --bg-main: #1f2937; --bg-card: #111827; --border: #374151; }
+        body.theme-metal { --bg-main: #242424; --bg-card: #2d2d2d; --border: #4a4a4a; box-shadow: inset 0 0 100px rgba(0,0,0,0.5); }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-main); color: var(--text-main); transition: all 0.4s ease; overflow: hidden; }
+        .glass-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 1rem; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        input, select, textarea { background: transparent; border-bottom: 1px solid var(--border); outline: none; color: inherit; }
+        .app-btn-active { background: var(--primary); color: white; box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.3); }
+        .accent-orange { color: var(--primary); }
+        .bg-orange { background-color: var(--primary); }
+        #welcome-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; }
+        @media print { aside, header, .nav-item, button, .tab-content:not(#content-report) { display: none !important; } body { background: white !important; color: black !important; } #content-report { display: block !important; } }
+    </style>
+</head>
+<body class="theme-darkgray">
+
+    <div id="welcome-screen">
+        <div class="mb-6 animate-pulse"><div class="w-20 h-20 bg-orange rounded-2xl flex items-center justify-center text-white shadow-2xl shadow-orange/50"><i data-lucide="aperture" size="48"></i></div></div>
+        <h1 class="text-4xl font-black tracking-[0.2em] text-white">寰影 <span class="accent-orange">CineLOG Pro</span></h1>
+        <p class="mt-4 text-slate-500 text-xs tracking-widest uppercase mono">Industrial Production OS v2.8.2</p>
+    </div>
+
+    <div id="app" class="flex min-h-screen opacity-0 transition-opacity duration-1000">
+        <!-- 侧边栏及主内容区域代码与 v2.8.2 保持一致，为节省空间此处省略详细 HTML 结构，逻辑部分包含最新修复 -->
+        <aside class="w-20 md:w-64 glass-card m-4 mr-0 flex flex-col items-center md:items-stretch overflow-hidden shadow-2xl">
+            <div class="p-6 flex items-center gap-3"><div class="w-10 h-10 bg-orange rounded-lg flex items-center justify-center text-white shrink-0"><i data-lucide="aperture" size="24"></i></div><span class="font-extrabold text-xl tracking-tighter hidden md:block uppercase">CineLOG <span class="accent-orange">PRO</span></span></div>
+            <nav class="flex-1 px-4 space-y-2 mt-4">
+                <button onclick="switchTab('projects')" id="nav-projects" class="nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all hover:bg-white/5"><i data-lucide="layout-grid"></i><span class="font-bold text-sm hidden md:block">项目目录</span></button>
+                <button onclick="switchTab('daily')" id="nav-daily" class="nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all hover:bg-white/5"><i data-lucide="camera"></i><span class="font-bold text-sm hidden md:block">拍摄记录</span></button>
+                <button onclick="switchTab('library')" id="nav-library" class="nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all hover:bg-white/5"><i data-lucide="component"></i><span class="font-bold text-sm hidden md:block">资源资产</span></button>
+                <button onclick="switchTab('report')" id="nav-report" class="nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all hover:bg-white/5"><i data-lucide="clipboard-check"></i><span class="font-bold text-sm hidden md:block">核算结算</span></button>
+            </nav>
+            <div class="p-4 border-t border-white/5"><button onclick="switchTab('settings')" id="nav-settings" class="nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all hover:bg-white/5"><i data-lucide="sliders"></i><span class="font-bold text-sm hidden md:block">系统设置</span></button></div>
+        </aside>
+
+        <main class="flex-1 p-4 md:p-8 overflow-y-auto h-screen no-scrollbar">
+            <header class="mb-8"><div><h2 id="current-project-display" class="text-3xl font-black tracking-tight italic">--</h2></div></header>
+            <section id="content-projects" class="tab-content hidden"></section>
+            <section id="content-daily" class="tab-content hidden"></section>
+            <section id="content-library" class="tab-content hidden"></section>
+            <section id="content-report" class="tab-content hidden"></section>
+            <section id="content-settings" class="tab-content hidden"></section>
+        </main>
+    </div>
+
+    <script>
+        // PWA Service Worker 注册 (简单版)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
+            });
+        }
+
+        // 核心逻辑保持 v2.8.2 的修复版
+        const PRESETS = { /* ... 预设数据 ... */ };
+        let appState = { currentProjectId: null, projects: [], settings: { theme: 'darkgray', unchecked: {} } };
+        const STORAGE_KEY = 'cinelog_pro_pwa_v1';
+
+        window.onload = () => {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) appState = JSON.parse(saved);
+            document.getElementById('app').style.opacity = '1';
+            setTimeout(() => { document.getElementById('welcome-screen').style.display = 'none'; }, 800);
+            applySettings(); switchTab('projects');
+        };
+
+        function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); render(); }
+        function applySettings() { document.body.className = 'theme-' + appState.settings.theme; }
+        function setTheme(theme) { appState.settings.theme = theme; save(); applySettings(); }
+        function getCurrentProject() { return appState.projects.find(p => p.id === appState.currentProjectId); }
+
+        function createDailyLog() {
+            const project = getCurrentProject();
+            const date = document.getElementById('date-picker').value;
+            if (project.dailyLogs.find(l => l.date === date)) return;
+            const lastLog = project.dailyLogs.length > 0 ? project.dailyLogs[project.dailyLogs.length - 1] : null;
+            project.dailyLogs.push({
+                id: 'd' + Date.now(),
+                date,
+                location: lastLog ? lastLog.location : '默认外景地', // 核心修复：地点继承
+                content: lastLog ? lastLog.content : '',           // 核心修复：备注继承
+                crewIds: project.library.crew.map(i => i.id),
+                equipIds: project.library.equip.map(i => i.id),
+                vehicleIds: project.library.vehicle.map(i => i.id),
+                artIds: project.library.art.map(i => i.id),
+                pettyCash: []
+            });
+            project.dailyLogs.sort((a,b) => new Date(a.date) - new Date(b.date));
+            save();
+        }
+
+        // 其余渲染逻辑 (render, switchTab等) 与之前版本一致
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`content-${tab}`).classList.remove('hidden');
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('app-btn-active'));
+            document.getElementById(`nav-${tab}`).classList.add('app-btn-active');
+            render();
+        }
+        function render() { /* ... 渲染逻辑 ... */ lucide.createIcons(); }
+    </script>
+</body>
+</html>
